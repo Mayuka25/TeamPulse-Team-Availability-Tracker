@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TeamPulse - Smart team availability and workforce management dashboard.">
+    <title>TeamPulse | Team Availability</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h2>teampulse<span>.</span></h2>
+                <p>WORKFORCE HUB</p>
+            </div>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="#team-section" class="nav-item">
+                <span class="nav-icon">♧</span>
+                Team Members
+            </a>
+
+            <a href="#activity-section" class="nav-item">
+                <span class="nav-icon">◷</span>
+                Activity Log
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-card">
+                <div class="sidebar-card-icon">✦</div>
+                <h4>Stay in sync.</h4>
+                <p>Keep your team connected and availability up to date.</p>
+                <span class="sidebar-tag">TEAM MANAGEMENT</span>
+            </div>
+
+            <div class="profile-mini">
+                <div class="admin-avatar">M</div>
+                <div>
+                    <strong>Workspace Admin</strong>
+                    <small>Administrator</small>
+                </div>
+                <span class="profile-menu">•••</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-divider">/</span>
+                <strong>Overview</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    Live Dashboard
+                </div>
+
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="top-avatar">M</div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+        <section class="welcome-section">
+
+            <div>
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    TEAM MANAGEMENT
+                </div>
+
+                <h1>Team <span>Overview</span></h1>
+
+                <p class="welcome-description">
+                    Know who's around, who's away, and keep everyone in sync.
+                </p>
+            </div>
+
+            <button class="primary-button" id="addMemberBtn">
+                <span>＋</span> Add Team Member
+            </button>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">TOTAL MEMBERS</span>
+                    <div class="stat-icon total-icon">♧</div>
+                </div>
+                <div class="stat-value" id="totalMembers">0</div>
+                <div class="stat-footer">Registered team members</div>
+            </div>
+
+            <div class="stat-card available-stat">
+                <div class="stat-top">
+                    <span class="stat-label">AVAILABLE NOW</span>
+                    <div class="stat-icon available-icon">✓</div>
+                </div>
+                <div class="stat-value" id="availableMembers">0</div>
+                <div class="stat-footer">
+                    <span class="status-dot green"></span>
+                    Ready to collaborate
+                </div>
+            </div>
+
+            <div class="stat-card unavailable-stat">
+                <div class="stat-top">
+                    <span class="stat-label">UNAVAILABLE</span>
+                    <div class="stat-icon unavailable-icon">−</div>
+                </div>
+                <div class="stat-value" id="unavailableMembers">0</div>
+                <div class="stat-footer">
+                    <span class="status-dot orange"></span>
+                    Currently away
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">DEPARTMENTS</span>
+                    <div class="stat-icon department-icon">◈</div>
+                </div>
+                <div class="stat-value" id="departmentCount">0</div>
+                <div class="stat-footer">Across the organization</div>
+            </div>
+
+        </section>
+
+
+        <!-- AVAILABILITY OVERVIEW -->
+        <section class="overview-panel">
+
+            <div class="overview-heading">
+                <div>
+                    <h3>Availability Overview</h3>
+                    <p>Real-time team availability distribution</p>
+                </div>
+
+                <span class="updated-label">
+                    <span class="status-dot green"></span>
+                    LIVE STATUS
+                </span>
+            </div>
+
+            <div class="availability-overview-content">
+
+                <div class="availability-visual">
+                    <div class="availability-ring" id="availabilityRing">
+                        <div class="ring-inner">
+                            <strong id="availabilityPercentage">0%</strong>
+                            <span>AVAILABLE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="availability-details">
+
+                    <div class="availability-detail">
+                        <div class="detail-indicator green-bg"></div>
+                        <div class="detail-text">
+                            <strong>Available</strong>
+                            <small>Ready to work</small>
+                        </div>
+                        <strong class="detail-number" id="overviewAvailable">0</strong>
+                    </div>
+
+                    <div class="availability-detail">
+                        <div class="detail-indicator orange-bg"></div>
+                        <div class="detail-text">
+                            <strong>Unavailable</strong>
+                            <small>Currently away</small>
+                        </div>
+                        <strong class="detail-number" id="overviewUnavailable">0</strong>
+                    </div>
+
+                    <div class="availability-note">
+                        Availability updates are synchronized with the database.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEAM MEMBERS -->
+        <section class="team-section" id="team-section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        YOUR PEOPLE
+                    </div>
+
+                    <h2>Team Members</h2>
+                    <p>Manage your team's availability and information.</p>
+                </div>
+
+                <span class="member-count" id="memberCount">0 MEMBERS</span>
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name, role or email..."
+                        autocomplete="off"
+                    >
+                    <span class="search-shortcut">SEARCH</span>
+                </div>
+
+                <select id="departmentFilter" class="filter-select">
+                    <option value="All">All Departments</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Design">Design</option>
+                    <option value="Management">Management</option>
+                    <option value="Testing">Testing</option>
+                    <option value="Analytics">Analytics</option>
+                </select>
+
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">All Status</option>
+                    <option value="available">Available</option>
+                    <option value="unavailable">Unavailable</option>
+                </select>
+
+                <button class="refresh-button" id="refreshBtn" title="Refresh team">
+                    ↻
+                </button>
+
+            </div>
+
+
+            <!-- MEMBER GRID -->
+            <div class="members-grid" id="membersGrid">
+
+                <div class="loading-state">
+                    <div class="loader"></div>
+                    <p>Loading your team...</p>
+                </div>
+
+            </div>
+
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-icon">♧</div>
+                <h3>No team members found</h3>
+                <p>Try changing your search or filter.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVITY SECTION -->
+        <section class="activity-section" id="activity-section">
+
+            <div class="activity-heading">
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        WHAT'S HAPPENING
+                    </div>
+
+                    <h2>Recent Activity</h2>
+                    <p>Stay updated with the latest team changes.</p>
+                </div>
+
+                <span class="activity-live">
+                    <span class="status-dot green"></span>
+                    RECENT UPDATES
+                </span>
+            </div>
+
+            <div class="activity-list" id="activityList">
+
+                <div class="activity-empty">
+                    No recent activity yet.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-brand">teampulse<span>.</span></div>
+            <p>Keeping teams connected, one update at a time.</p>
+            <span>TEAM AVAILABILITY TRACKER</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT MEMBER MODAL -->
+<div class="modal-overlay hidden" id="memberModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">TEAM MANAGEMENT</span>
+                <h2 id="modalTitle">Add Team Member</h2>
+                <p id="modalDescription">Add a new member to your workspace.</p>
+            </div>
+
+            <button class="modal-close" id="closeModal">×</button>
+        </div>
+
+        <form id="memberForm">
+
+            <input type="hidden" id="memberId">
+
+            <div class="form-group">
+                <label for="memberName">FULL NAME</label>
+                <input
+                    type="text"
+                    id="memberName"
+                    placeholder="Enter full name"
+                    maxlength="60"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="memberRole">JOB ROLE</label>
+                <input
+                    type="text"
+                    id="memberRole"
+                    placeholder="e.g. Frontend Developer"
+                    maxlength="60"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="memberEmail">EMAIL ADDRESS</label>
+                <input
+                    type="email"
+                    id="memberEmail"
+                    placeholder="name@example.com"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="memberDepartment">DEPARTMENT</label>
+
+                <select id="memberDepartment" required>
+                    <option value="">Select department</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Design">Design</option>
+                    <option value="Management">Management</option>
+                    <option value="Testing">Testing</option>
+                    <option value="Analytics">Analytics</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-button" id="saveMemberBtn">
+                    Save Member
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay hidden" id="deleteModal">
+
+    <div class="confirm-modal">
+
+        <div class="delete-icon">!</div>
+
+        <h2>Remove Team Member?</h2>
+
+        <p>
+            Are you sure you want to remove
+            <strong id="deleteMemberName"></strong>
+            from your team? This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+            <button class="cancel-button" id="cancelDelete">
+                Cancel
+            </button>
+
+            <button class="delete-button" id="confirmDelete">
+                Remove Member
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+    <span id="toastIcon">✓</span>
+    <span id="toastMessage">Updated successfully</span>
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
